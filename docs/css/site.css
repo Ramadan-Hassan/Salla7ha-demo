@@ -1,0 +1,182 @@
+:root {
+    --salla7ha-navy: #0f172a;
+    --salla7ha-navy-light: #1e293b;
+    --salla7ha-primary: #0284c7;
+}
+
+.bg-navy {
+    background-color: var(--salla7ha-navy) !important;
+}
+
+.hero-card {
+    background: linear-gradient(135deg, var(--salla7ha-navy) 0%, #0c4a6e 100%);
+}
+
+.icon-circle {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.order-card {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.order-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.5rem 1rem rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Order Progress Stepper */
+.order-stepper {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+}
+
+.stepper-item {
+    flex: 1 0 96px;
+    text-align: center;
+    position: relative;
+}
+
+.stepper-dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    margin: 0 auto 0.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background-color: #e2e8f0;
+    color: #64748b;
+}
+
+.stepper-item.completed .stepper-dot {
+    background-color: #198754;
+    color: #fff;
+}
+
+.stepper-item.active .stepper-dot {
+    background-color: var(--salla7ha-primary);
+    color: #fff;
+    box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.2);
+}
+
+.stepper-label {
+    font-size: 0.72rem;
+    line-height: 1.2;
+    color: #64748b;
+}
+
+.stepper-item.completed .stepper-label,
+.stepper-item.active .stepper-label {
+    color: #0f172a;
+    font-weight: 600;
+}
+
+/* Chronological Status Timeline */
+.timeline-list {
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.timeline-list::before {
+    content: "";
+    position: absolute;
+    left: 0.45rem;
+    top: 0.35rem;
+    bottom: 0.35rem;
+    width: 2px;
+    background-color: #cbd5e1;
+}
+
+.timeline-item {
+    position: relative;
+    padding-bottom: 1.25rem;
+}
+
+.timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+.timeline-marker {
+    position: absolute;
+    left: -1.35rem;
+    top: 0.3rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--salla7ha-primary);
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 2px #cbd5e1;
+}
+
+.timeline-content {
+    padding-left: 0.25rem;
+}
+
+/* Frontend Preview Switcher Bar */
+.preview-bar {
+    background-color: #1e293b;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 0.8rem;
+}
+
+.preview-bar a {
+    color: #cbd5e1;
+    text-decoration: none;
+    padding: 0.2rem 0.55rem;
+    border-radius: 0.35rem;
+    white-space: nowrap;
+}
+
+.preview-bar a:hover,
+.preview-bar a.active-page {
+    background-color: #0284c7;
+    color: #fff;
+}
+
+/* Arabic RTL Support */
+html[dir="rtl"] body {
+    font-family: "Cairo", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html[dir="rtl"] .timeline-list {
+    padding-left: 0;
+    padding-right: 1.5rem;
+}
+
+html[dir="rtl"] .timeline-list::before {
+    left: auto;
+    right: 0.45rem;
+}
+
+html[dir="rtl"] .timeline-marker {
+    left: auto;
+    right: -1.35rem;
+}
+
+html[dir="rtl"] .timeline-content {
+    padding-left: 0;
+    padding-right: 0.25rem;
+}
+
+html[dir="rtl"] .bi-arrow-left::before {
+    content: "\f138";
+}
+
+html[dir="rtl"] .bi-chevron-right::before {
+    content: "\f284";
+}
+
+html[dir="rtl"] .bi-arrow-right::before {
+    content: "\f12f";
+}
+

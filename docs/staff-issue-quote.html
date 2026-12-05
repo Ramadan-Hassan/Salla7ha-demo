@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Issue Quote - Salla7ha (Frontend Preview)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/site.css" />
+</head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+    <div class="preview-bar py-2 text-light">
+        <div class="container d-flex flex-wrap align-items-center gap-2">
+            <span class="badge bg-info text-dark me-1">UI Preview</span>
+            <a href="index.html">Home</a>
+            <a href="login.html">Sign In</a>
+            <a href="register.html">Register</a>
+            <a href="customer-requests.html">Customer: My Requests</a>
+            <a href="customer-create.html">Customer: New Request</a>
+            <a href="customer-details.html">Customer: Order Detail</a>
+            <a href="staff-dashboard.html">Staff: Dashboard</a>
+            <a href="staff-details.html">Staff: Manage Order</a>
+            <a href="staff-issue-quote.html" class="active-page">Staff: Issue Quote</a>
+        </div>
+    </div>
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-navy shadow-sm">
+            <div class="container">
+                <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="index.html">
+                    <i class="bi bi-phone-flip text-info fs-4"></i><span>Salla7ha</span>
+                </a>
+                <div class="ms-auto">
+                    <span class="navbar-text text-light small">
+                        <i class="bi bi-person-circle me-1"></i>Karim Mansour <span class="badge bg-info text-dark ms-1">Staff</span>
+                    </span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-grow-1 py-4">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="mb-3">
+                        <a href="staff-details.html" class="text-decoration-none small">
+                            <i class="bi bi-arrow-left me-1"></i>Back to Order SLH-DEMO-1002
+                        </a>
+                    </div>
+
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-white border-bottom py-3">
+                            <h1 class="h4 fw-bold mb-1">Diagnosis &amp; Repair Quote</h1>
+                            <p class="text-muted small mb-0">
+                                Order <span class="font-monospace fw-semibold text-primary">SLH-DEMO-1002</span> &bull; iPhone 13 (Omar Khaled)
+                            </p>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="alert alert-light border small mb-4">
+                                <strong>Customer Reported Issue:</strong> Battery drains from 80% to 10% within two hours and heats up while charging.
+                            </div>
+
+                            <form data-preview-redirect="staff-dashboard.html" data-preview-message="Frontend preview: Quote sent to customer! Status is now Awaiting Customer Decision.">
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold" for="diag">Technical Diagnosis</label>
+                                    <textarea id="diag" class="form-control" rows="4" placeholder="Enter technician findings and required replacement parts...">Degraded lithium-ion battery cell (health 62%). Requires genuine battery replacement and adhesive reseal.</textarea>
+                                </div>
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold" for="cost">Estimated Cost (EGP)</label>
+                                        <div class="input-group">
+                                            <input id="cost" type="number" step="0.01" class="form-control" value="1850.00" />
+                                            <span class="input-group-text">EGP</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold" for="date">Estimated Completion Date</label>
+                                        <input id="date" type="date" class="form-control" value="2026-12-08" />
+                                    </div>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label fw-semibold" for="note">Optional Customer-Visible Note</label>
+                                    <input id="note" type="text" class="form-control" placeholder="Optional note visible to the customer in the timeline" />
+                                </div>
+                                <div class="alert alert-warning small">
+                                    <i class="bi bi-lock-fill me-1"></i>
+                                    Only one quote is allowed per order. Once submitted, the diagnosis, cost, and estimated completion date cannot be edited.
+                                </div>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <button type="submit" class="btn btn-primary px-4 fw-semibold">
+                                        <i class="bi bi-send-check me-1"></i>Send Quote to Customer
+                                    </button>
+                                    <a href="staff-details.html" class="btn btn-outline-secondary">Cancel</a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-white border-top py-3 mt-auto">
+        <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center text-muted small gap-2">
+            <span><strong>Salla7ha</strong> — Phone Repair Pickup &amp; Tracking System</span>
+            <span>All times shown in Egypt Local Time (Cairo)</span>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/preview.js"></script>
+</body>
+</html>

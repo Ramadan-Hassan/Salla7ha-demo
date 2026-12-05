@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Account - Salla7ha (Frontend Preview)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/site.css" />
+</head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+    <div class="preview-bar py-2 text-light">
+        <div class="container d-flex flex-wrap align-items-center gap-2">
+            <span class="badge bg-info text-dark me-1">UI Preview</span>
+            <a href="index.html">Home</a>
+            <a href="login.html">Sign In</a>
+            <a href="register.html" class="active-page">Register</a>
+            <a href="customer-requests.html">Customer: My Requests</a>
+            <a href="customer-create.html">Customer: New Request</a>
+            <a href="customer-details.html">Customer: Order Detail</a>
+            <a href="staff-dashboard.html">Staff: Dashboard</a>
+            <a href="staff-details.html">Staff: Manage Order</a>
+            <a href="staff-issue-quote.html">Staff: Issue Quote</a>
+        </div>
+    </div>
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-navy shadow-sm">
+            <div class="container">
+                <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="index.html">
+                    <i class="bi bi-phone-flip text-info fs-4"></i><span>Salla7ha</span>
+                </a>
+                <div class="ms-auto">
+                    <a class="nav-link text-light" href="login.html">Sign In</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-grow-1 py-4">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-7 col-lg-5">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <h1 class="h3 fw-bold mb-1">Create Customer Account</h1>
+                            <p class="text-muted small mb-4">Sign up to request home pickup and track your phone repairs.</p>
+
+                            <form data-preview-redirect="customer-requests.html" data-preview-message="Frontend preview: account created! Redirecting to My Requests.">
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold" for="name">Full Name</label>
+                                    <input id="name" type="text" class="form-control" placeholder="e.g., Amina Hassan" />
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold" for="email">Email Address</label>
+                                    <input id="email" type="email" class="form-control" placeholder="you@example.com" />
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold" for="phone">Phone Number</label>
+                                    <input id="phone" type="tel" class="form-control" placeholder="e.g., +20 100 555 0123" />
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold" for="pwd">Password</label>
+                                    <input id="pwd" type="password" class="form-control" />
+                                    <div class="form-text">At least 8 characters, including uppercase, lowercase, and a number.</div>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label fw-semibold" for="cpwd">Confirm Password</label>
+                                    <input id="cpwd" type="password" class="form-control" />
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
+                                    <i class="bi bi-person-plus me-1"></i>Create Account
+                                </button>
+                            </form>
+
+                            <hr class="my-4" />
+                            <p class="text-center text-muted small mb-0">
+                                Already have an account? <a href="login.html" class="fw-semibold text-decoration-none">Sign in</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-white border-top py-3 mt-auto">
+        <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center text-muted small gap-2">
+            <span><strong>Salla7ha</strong> — Phone Repair Pickup &amp; Tracking System</span>
+            <span>All times shown in Egypt Local Time (Cairo)</span>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/preview.js"></script>
+</body>
+</html>

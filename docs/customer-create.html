@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Repair Request - Salla7ha (Frontend Preview)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/site.css" />
+</head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+    <div class="preview-bar py-2 text-light">
+        <div class="container d-flex flex-wrap align-items-center gap-2">
+            <span class="badge bg-info text-dark me-1">UI Preview</span>
+            <a href="index.html">Home</a>
+            <a href="login.html">Sign In</a>
+            <a href="register.html">Register</a>
+            <a href="customer-requests.html">Customer: My Requests</a>
+            <a href="customer-create.html" class="active-page">Customer: New Request</a>
+            <a href="customer-details.html">Customer: Order Detail</a>
+            <a href="staff-dashboard.html">Staff: Dashboard</a>
+            <a href="staff-details.html">Staff: Manage Order</a>
+            <a href="staff-issue-quote.html">Staff: Issue Quote</a>
+        </div>
+    </div>
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-navy shadow-sm">
+            <div class="container">
+                <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="index.html">
+                    <i class="bi bi-phone-flip text-info fs-4"></i><span>Salla7ha</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="customer-requests.html"><i class="bi bi-list-check me-1"></i>My Requests</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="customer-create.html"><i class="bi bi-plus-circle me-1"></i>New Request</a></li>
+                    </ul>
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
+                        <li class="nav-item">
+                            <span class="navbar-text text-light small me-2">
+                                <i class="bi bi-person-circle me-1"></i>Amina Hassan
+                                <span class="badge bg-info text-dark ms-1">Customer</span>
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-grow-1 py-4">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="mb-3">
+                        <a href="customer-requests.html" class="text-decoration-none small">
+                            <i class="bi bi-arrow-left me-1"></i>Back to My Requests
+                        </a>
+                    </div>
+
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-white border-bottom py-3">
+                            <h1 class="h4 fw-bold mb-1">Request Home Pickup</h1>
+                            <p class="text-muted small mb-0">
+                                Tell us about your device and where to pick it up. Our staff will confirm the exact pickup time.
+                            </p>
+                        </div>
+                        <div class="card-body p-4">
+                            <form data-preview-redirect="customer-details.html" data-preview-message="Frontend preview: Request submitted! Order Reference: SLH-20261205-A9F2">
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold" for="model">Phone Brand &amp; Model</label>
+                                    <input id="model" type="text" class="form-control" placeholder="e.g., Samsung Galaxy S23, iPhone 14 Pro, Xiaomi Redmi Note 12" />
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold" for="issue">Problem Description</label>
+                                    <textarea id="issue" class="form-control" rows="4" placeholder="Describe the issue clearly (cracked screen, battery drain, charging port not working, etc.)"></textarea>
+                                </div>
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold" for="phone">Contact Phone Number</label>
+                                        <input id="phone" type="tel" class="form-control" value="+20 101 555 0142" />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold" for="window">Preferred Pickup Date / Time Window</label>
+                                        <input id="window" type="text" class="form-control" placeholder="e.g., Tomorrow, 2:00 PM - 5:00 PM" />
+                                    </div>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label fw-semibold" for="addr">Pickup Address</label>
+                                    <textarea id="addr" class="form-control" rows="2" placeholder="Building, street, floor/apartment, district, city"></textarea>
+                                </div>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <button type="submit" class="btn btn-primary px-4 fw-semibold">
+                                        <i class="bi bi-send me-1"></i>Submit Repair Request
+                                    </button>
+                                    <a href="customer-requests.html" class="btn btn-outline-secondary">Cancel</a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-white border-top py-3 mt-auto">
+        <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center text-muted small gap-2">
+            <span><strong>Salla7ha</strong> — Phone Repair Pickup &amp; Tracking System</span>
+            <span>All times shown in Egypt Local Time (Cairo)</span>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/preview.js"></script>
+</body>
+</html>

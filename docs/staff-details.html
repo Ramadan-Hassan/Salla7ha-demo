@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manage SLH-DEMO-1002 - Salla7ha (Frontend Preview)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/site.css" />
+</head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+    <div class="preview-bar py-2 text-light">
+        <div class="container d-flex flex-wrap align-items-center gap-2">
+            <span class="badge bg-info text-dark me-1">UI Preview</span>
+            <a href="index.html">Home</a>
+            <a href="login.html">Sign In</a>
+            <a href="register.html">Register</a>
+            <a href="customer-requests.html">Customer: My Requests</a>
+            <a href="customer-create.html">Customer: New Request</a>
+            <a href="customer-details.html">Customer: Order Detail</a>
+            <a href="staff-dashboard.html">Staff: Dashboard</a>
+            <a href="staff-details.html" class="active-page">Staff: Manage Order</a>
+            <a href="staff-issue-quote.html">Staff: Issue Quote</a>
+        </div>
+    </div>
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-navy shadow-sm">
+            <div class="container">
+                <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="index.html">
+                    <i class="bi bi-phone-flip text-info fs-4"></i><span>Salla7ha</span>
+                </a>
+                <div class="ms-auto">
+                    <span class="navbar-text text-light small">
+                        <i class="bi bi-person-circle me-1"></i>Karim Mansour <span class="badge bg-info text-dark ms-1">Staff</span>
+                    </span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-grow-1 py-4">
+        <div class="container">
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-3">
+                <div>
+                    <a href="staff-dashboard.html" class="text-decoration-none small d-inline-block mb-1">
+                        <i class="bi bi-arrow-left me-1"></i>Back to Staff Dashboard
+                    </a>
+                    <h1 class="h3 fw-bold mb-0">Manage Order <span class="font-monospace text-primary">SLH-DEMO-1002</span></h1>
+                </div>
+                <span class="text-muted small">Last updated: 05 Dec 2026, 07:30 PM (EET)</span>
+            </div>
+
+            <!-- Stepper -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                        <h6 class="text-uppercase text-muted fw-semibold mb-0 small">Repair Progress</h6>
+                        <span class="badge bg-primary fs-6 px-3 py-2">Device Received</span>
+                    </div>
+                    <div class="order-stepper">
+                        <div class="stepper-item completed"><div class="stepper-dot"><i class="bi bi-check-lg"></i></div><div class="stepper-label">Submitted</div></div>
+                        <div class="stepper-item completed"><div class="stepper-dot"><i class="bi bi-check-lg"></i></div><div class="stepper-label">Pickup Scheduled</div></div>
+                        <div class="stepper-item active"><div class="stepper-dot"><span>3</span></div><div class="stepper-label">Device Received</div></div>
+                        <div class="stepper-item upcoming"><div class="stepper-dot"><span>4</span></div><div class="stepper-label">Awaiting Decision</div></div>
+                        <div class="stepper-item upcoming"><div class="stepper-dot"><span>5</span></div><div class="stepper-label">Quote Approved</div></div>
+                        <div class="stepper-item upcoming"><div class="stepper-dot"><span>6</span></div><div class="stepper-label">In Repair</div></div>
+                        <div class="stepper-item upcoming"><div class="stepper-dot"><span>7</span></div><div class="stepper-label">Repair Completed</div></div>
+                        <div class="stepper-item upcoming"><div class="stepper-dot"><span>8</span></div><div class="stepper-label">Return Scheduled</div></div>
+                        <div class="stepper-item upcoming"><div class="stepper-dot"><span>9</span></div><div class="stepper-label">Returned</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Next Staff Action -->
+            <div class="card border-0 shadow-sm mb-4 border-start border-4 border-primary">
+                <div class="card-header bg-white border-bottom py-3">
+                    <h2 class="h5 fw-bold mb-0"><i class="bi bi-lightning-charge-fill text-primary me-2"></i>Next Staff Action</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        <div class="col-lg-6">
+                            <div class="p-3 bg-light rounded-3 h-100 d-flex flex-column justify-content-between">
+                                <div>
+                                    <h3 class="h6 fw-bold">Option 1: Issue Diagnosis &amp; Quote</h3>
+                                    <p class="small text-muted">
+                                        Record technical diagnosis, cost in EGP, and estimated completion date. Once issued, the quote is locked for customer approval.
+                                    </p>
+                                </div>
+                                <div>
+                                    <a href="staff-issue-quote.html" class="btn btn-primary fw-semibold">
+                                        <i class="bi bi-receipt me-1"></i>Open Diagnosis &amp; Quote Form
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="p-3 bg-light rounded-3 h-100 border border-danger-subtle">
+                                <h3 class="h6 fw-bold text-danger">Option 2: Mark Device Unrepairable</h3>
+                                <form data-preview-redirect="staff-dashboard.html" data-preview-message="Frontend preview: Device marked unrepairable. Ready for return delivery.">
+                                    <div class="mb-2">
+                                        <label class="form-label small fw-semibold" for="reason">Customer-Visible Reason</label>
+                                        <textarea id="reason" class="form-control form-control-sm" rows="2" placeholder="Explain clearly why the device cannot be repaired..."></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-outline-danger btn-sm fw-semibold">
+                                        <i class="bi bi-x-octagon me-1"></i>Mark Unrepairable
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customer & Logistics -->
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-header bg-white border-bottom py-3">
+                            <h2 class="h6 fw-bold text-uppercase text-muted mb-0">Customer &amp; Device</h2>
+                        </div>
+                        <div class="card-body">
+                            <dl class="row mb-0">
+                                <dt class="col-sm-4 text-muted">Customer</dt>
+                                <dd class="col-sm-8 fw-semibold">Omar Khaled <span class="text-muted fw-normal">(omar.khaled@salla7ha.demo)</span></dd>
+                                <dt class="col-sm-4 text-muted">Contact Phone</dt>
+                                <dd class="col-sm-8">+20 112 555 0198</dd>
+                                <dt class="col-sm-4 text-muted">Phone Model</dt>
+                                <dd class="col-sm-8 fw-semibold">iPhone 13</dd>
+                                <dt class="col-sm-4 text-muted">Issue</dt>
+                                <dd class="col-sm-8">Battery drains from 80% to 10% within two hours and heats up while charging.</dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-header bg-white border-bottom py-3">
+                            <h2 class="h6 fw-bold text-uppercase text-muted mb-0">Logistics &amp; Quote</h2>
+                        </div>
+                        <div class="card-body">
+                            <dl class="row mb-0">
+                                <dt class="col-sm-5 text-muted">Pickup Address</dt>
+                                <dd class="col-sm-7">27 El-Hegaz St, Heliopolis, Cairo</dd>
+                                <dt class="col-sm-5 text-muted">Requested Window</dt>
+                                <dd class="col-sm-7">Thursday, 11:00 AM - 2:00 PM</dd>
+                                <dt class="col-sm-5 text-muted">Confirmed Pickup</dt>
+                                <dd class="col-sm-7">05 Dec 2026, 01:00 PM (EET)</dd>
+                                <dt class="col-sm-5 text-muted">Scheduled Return</dt>
+                                <dd class="col-sm-7">—</dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Handover Inspection Photos Upload (Courier / Staff) -->
+            <div class="card border-0 shadow-sm mt-4">
+                <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <h2 class="h5 fw-bold mb-0">
+                        <i class="bi bi-camera-fill text-primary me-2"></i>Handover Inspection Photos
+                    </h2>
+                    <span class="badge bg-info text-dark">Dispute Protection</span>
+                </div>
+                <div class="card-body">
+                    <p class="small text-muted mb-3">
+                        Capture photos of the device in front of the customer at pickup and before return delivery. Uploaded photos are timestamped and locked.
+                    </p>
+                    <form data-preview-redirect="" data-preview-message="Frontend preview: Handover inspection photos uploaded and locked with timestamp!" class="row g-3 align-items-end">
+                        <div class="col-md-3">
+                            <label class="form-label small fw-semibold" for="photoStage">Inspection Stage</label>
+                            <select id="photoStage" class="form-select form-select-sm">
+                                <option>Pickup Handover</option>
+                                <option>Before Return Delivery</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small fw-semibold" for="photoFiles">Device Photos (Front / Back / Sides)</label>
+                            <input id="photoFiles" type="file" accept="image/*" multiple class="form-control form-control-sm" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label small fw-semibold" for="condNote">Condition Note</label>
+                            <input id="condNote" type="text" class="form-control form-control-sm" placeholder="e.g., Minor scratch on back cover" />
+                        </div>
+                        <div class="col-md-2">
+                            <button type="submit" class="btn btn-primary btn-sm w-100 fw-semibold">
+                                <i class="bi bi-upload me-1"></i>Save Photos
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-white border-top py-3 mt-auto">
+        <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center text-muted small gap-2">
+            <span><strong>Salla7ha</strong> — Phone Repair Pickup &amp; Tracking System</span>
+            <span>All times shown in Egypt Local Time (Cairo)</span>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/preview.js?v=2"></script>
+</body>
+</html>

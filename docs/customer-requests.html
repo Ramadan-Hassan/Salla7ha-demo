@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Requests - Salla7ha (Frontend Preview)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/site.css" />
+</head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+    <div class="preview-bar py-2 text-light">
+        <div class="container d-flex flex-wrap align-items-center gap-2">
+            <span class="badge bg-info text-dark me-1">UI Preview</span>
+            <a href="index.html">Home</a>
+            <a href="login.html">Sign In</a>
+            <a href="register.html">Register</a>
+            <a href="customer-requests.html" class="active-page">Customer: My Requests</a>
+            <a href="customer-create.html">Customer: New Request</a>
+            <a href="customer-details.html">Customer: Order Detail</a>
+            <a href="staff-dashboard.html">Staff: Dashboard</a>
+            <a href="staff-details.html">Staff: Manage Order</a>
+            <a href="staff-issue-quote.html">Staff: Issue Quote</a>
+        </div>
+    </div>
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-navy shadow-sm">
+            <div class="container">
+                <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="index.html">
+                    <i class="bi bi-phone-flip text-info fs-4"></i><span>Salla7ha</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="customer-requests.html"><i class="bi bi-list-check me-1"></i>My Requests</a></li>
+                        <li class="nav-item"><a class="nav-link" href="customer-create.html"><i class="bi bi-plus-circle me-1"></i>New Request</a></li>
+                    </ul>
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
+                        <li class="nav-item">
+                            <span class="navbar-text text-light small me-2">
+                                <i class="bi bi-person-circle me-1"></i>Amina Hassan
+                                <span class="badge bg-info text-dark ms-1">Customer</span>
+                            </span>
+                        </li>
+                        <li class="nav-item">
+                            <a href="index.html" class="btn btn-outline-light btn-sm"><i class="bi bi-box-arrow-right me-1"></i>Sign Out</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-grow-1 py-4">
+        <div class="container">
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
+                <div>
+                    <h1 class="h3 fw-bold mb-1">My Repair Requests</h1>
+                    <p class="text-muted small mb-0">Track your pickup schedules, quotes, and return deliveries.</p>
+                </div>
+                <a href="customer-create.html" class="btn btn-primary fw-semibold">
+                    <i class="bi bi-plus-circle me-1"></i>New Repair Request
+                </a>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-12">
+                    <div class="card border-0 shadow-sm order-card">
+                        <div class="card-body d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                            <div>
+                                <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                                    <span class="fw-bold font-monospace text-primary">SLH-DEMO-1001</span>
+                                    <span class="badge bg-warning text-dark">Awaiting Customer Decision</span>
+                                    <span class="badge bg-danger-subtle text-danger border border-danger-subtle">Action Needed</span>
+                                </div>
+                                <h2 class="h5 fw-semibold mb-1">Samsung Galaxy S23</h2>
+                                <div class="text-muted small">
+                                    Submitted: 04 Dec 2026, 04:15 PM (EET)
+                                    <span class="d-block d-sm-inline-block ms-sm-3 mt-1 mt-sm-0 fw-semibold text-dark text-nowrap">Quote: 3,850.00 EGP</span>
+                                </div>
+                            </div>
+                            <a href="customer-details.html" class="btn btn-outline-primary btn-sm px-3 fw-semibold">
+                                Review Quote <i class="bi bi-chevron-right ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="card border-0 shadow-sm order-card">
+                        <div class="card-body d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                            <div>
+                                <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                                    <span class="fw-bold font-monospace text-primary">SLH-DEMO-1003</span>
+                                    <span class="badge bg-primary">In Repair</span>
+                                </div>
+                                <h2 class="h5 fw-semibold mb-1">Xiaomi Redmi Note 12</h2>
+                                <div class="text-muted small">
+                                    Submitted: 02 Dec 2026, 11:30 AM (EET)
+                                    <span class="d-block d-sm-inline-block ms-sm-3 mt-1 mt-sm-0 fw-semibold text-dark text-nowrap">Quote: 750.00 EGP</span>
+                                </div>
+                            </div>
+                            <a href="customer-details.html" class="btn btn-outline-primary btn-sm px-3 fw-semibold">
+                                View Details <i class="bi bi-chevron-right ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="card border-0 shadow-sm order-card">
+                        <div class="card-body d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                            <div>
+                                <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                                    <span class="fw-bold font-monospace text-primary">SLH-20261129-K6V2</span>
+                                    <span class="badge bg-success">Returned</span>
+                                </div>
+                                <h2 class="h5 fw-semibold mb-1">Google Pixel 8 Pro</h2>
+                                <div class="text-muted small">
+                                    Submitted: 29 Nov 2026, 03:54 PM (EET)
+                                    <span class="d-block d-sm-inline-block ms-sm-3 mt-1 mt-sm-0 fw-semibold text-dark text-nowrap">Quote: 2,450.00 EGP</span>
+                                </div>
+                            </div>
+                            <a href="customer-details.html" class="btn btn-outline-primary btn-sm px-3 fw-semibold">
+                                View Details <i class="bi bi-chevron-right ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-white border-top py-3 mt-auto">
+        <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center text-muted small gap-2">
+            <span><strong>Salla7ha</strong> — Phone Repair Pickup &amp; Tracking System</span>
+            <span>All times shown in Egypt Local Time (Cairo)</span>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/preview.js"></script>
+</body>
+</html>

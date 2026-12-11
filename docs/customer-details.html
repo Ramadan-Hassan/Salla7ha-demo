@@ -40,6 +40,33 @@
                         <li class="nav-item"><a class="nav-link" href="customer-create.html"><i class="bi bi-plus-circle me-1"></i>New Request</a></li>
                     </ul>
                     <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
+                        <!-- Notifications Bell Dropdown (matches Notifications table) -->
+                        <li class="nav-item dropdown">
+                            <button class="btn btn-outline-light btn-sm position-relative" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications">
+                                <i class="bi bi-bell-fill"></i>
+                                <span id="notifBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">2</span>
+                            </button>
+                            <div class="dropdown-menu dropdown-menu-end shadow border-0 p-0" style="width: 310px;">
+                                <div class="d-flex justify-content-between align-items-center px-3 py-2 border-bottom bg-light">
+                                    <span class="fw-bold small">Notifications</span>
+                                    <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none small" data-mark-all-read="true">Mark all read</button>
+                                </div>
+                                <div class="list-group list-group-flush">
+                                    <a href="customer-details.html" class="list-group-item list-group-item-action py-2 bg-primary-subtle notif-unread">
+                                        <div class="small fw-semibold">Quote issued for SLH-DEMO-1001</div>
+                                        <div class="text-muted" style="font-size:0.74rem;">Estimated cost: 3,850.00 EGP &bull; 10 mins ago</div>
+                                    </a>
+                                    <a href="customer-details.html" class="list-group-item list-group-item-action py-2 bg-primary-subtle notif-unread">
+                                        <div class="small fw-semibold">Device received at repair shop</div>
+                                        <div class="text-muted" style="font-size:0.74rem;">Pickup handover photos are now available &bull; 3 hrs ago</div>
+                                    </a>
+                                    <a href="customer-requests.html" class="list-group-item list-group-item-action py-2">
+                                        <div class="small">Pickup confirmed for 04 Dec, 8:00 PM</div>
+                                        <div class="text-muted" style="font-size:0.74rem;">Yesterday</div>
+                                    </a>
+                                </div>
+                            </div>
+                        </li>
                         <li class="nav-item">
                             <span class="navbar-text text-light small me-2">
                                 <i class="bi bi-person-circle me-1"></i>Amina Hassan
@@ -227,6 +254,42 @@
                 </div>
             </div>
 
+            <!-- Customer Review Form (matches Reviews table: 1 per order, Rating 1-5 + Comment) -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <h2 class="h5 fw-bold mb-0">
+                        <i class="bi bi-star-fill text-warning me-2"></i>Rate Your Repair Experience
+                    </h2>
+                    <span class="badge bg-light text-dark border">1 Review per Order</span>
+                </div>
+                <div class="card-body">
+                    <p class="small text-muted mb-3">
+                        Once your device is returned, share a rating (1 to 5 stars) and an optional comment to help us improve.
+                    </p>
+                    <form data-preview-redirect="" data-preview-message="Thank you! Your review has been submitted.">
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold d-block">Rating</label>
+                            <div class="star-rating d-inline-flex gap-1 fs-4 text-warning" data-star-rating="5">
+                                <i class="bi bi-star-fill" data-value="1" style="cursor:pointer;"></i>
+                                <i class="bi bi-star-fill" data-value="2" style="cursor:pointer;"></i>
+                                <i class="bi bi-star-fill" data-value="3" style="cursor:pointer;"></i>
+                                <i class="bi bi-star-fill" data-value="4" style="cursor:pointer;"></i>
+                                <i class="bi bi-star-fill" data-value="5" style="cursor:pointer;"></i>
+                                <input type="hidden" name="Rating" value="5" />
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold" for="reviewComment">Comment (Optional)</label>
+                            <textarea id="reviewComment" name="Comment" class="form-control" rows="2" maxlength="500"
+                                      placeholder="Share your feedback about pickup speed, repair quality, and communication..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-sm px-4 fw-semibold">
+                            <i class="bi bi-send me-1"></i>Submit Review
+                        </button>
+                    </form>
+                </div>
+            </div>
+
             <!-- Timeline -->
             <div class="card border-0 shadow-sm">
                 <div class="card-header bg-white border-bottom py-3">
@@ -291,6 +354,6 @@
         </div>
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/preview.js?v=2"></script>
+    <script src="js/preview.js?v=3"></script>
 </body>
 </html>

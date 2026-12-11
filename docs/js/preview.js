@@ -178,10 +178,27 @@
         "Before Return Delivery": "قبل الإرجاع للعميل",
         "Device Photos (Front / Back / Sides)": "صور الجهاز (أمامي / خلفي / جوانب)",
         "Condition Note": "ملاحظة الحالة",
-        "Save Photos": "حفظ الصور"
+        "Save Photos": "حفظ الصور",
+
+        // Notifications & Reviews
+        "Notifications": "الإشعارات",
+        "Mark all read": "تحديد الكل كمقروء",
+        "Quote issued for SLH-DEMO-1001": "تم إصدار عرض سعر للطلب SLH-DEMO-1001",
+        "Device received at repair shop": "تم استلام الجهاز في مركز الصيانة",
+        "Pickup confirmed for 04 Dec, 8:00 PM": "تم تأكيد موعد الاستلام (4 ديسمبر، 8:00 مساءً)",
+        "Customer Reviews": "تقييمات العملاء",
+        "Verified feedback from customers after receiving their repaired devices.": "آراء موثّقة من العملاء بعد استلام أجهزتهم بعد الصيانة.",
+        "4.9 / 5.0 Average Rating": "متوسط التقييم 4.9 / 5.0",
+        "Rate Your Repair Experience": "قيّم تجربة الصيانة",
+        "1 Review per Order": "تقييم واحد لكل طلب",
+        "Once your device is returned, share a rating (1 to 5 stars) and an optional comment to help us improve.": "بعد استلام جهازك، شاركنا تقييمك (من 1 إلى 5 نجوم) وتعليق اختياري لمساعدتنا على التحسين.",
+        "Rating": "التقييم",
+        "Comment (Optional)": "التعليق (اختياري)",
+        "Submit Review": "إرسال التقييم"
     };
 
     var PLACEHOLDERS_AR = {
+        "Share your feedback about pickup speed, repair quality, and communication...": "شاركنا رأيك في سرعة الاستلام وجودة الصيانة والتواصل...",
         "e.g., Minor scratch on back cover": "مثال: خدش بسيط في الضهر الخلفي",
         "e.g., Amina Hassan": "مثال: أمينة حسن",
         "you@example.com": "example@email.com",
@@ -307,6 +324,33 @@
         if (activeStep && typeof activeStep.scrollIntoView === "function") {
             activeStep.scrollIntoView({ inline: "center", block: "nearest" });
         }
+
+        // Interactive 1-5 Star Rating selector
+        document.querySelectorAll("[data-star-rating]").forEach(function (group) {
+            var stars = group.querySelectorAll("i[data-value]");
+            var input = group.querySelector("input[type='hidden']");
+            stars.forEach(function (star) {
+                star.addEventListener("click", function () {
+                    var val = parseInt(star.getAttribute("data-value"), 10);
+                    if (input) input.value = val;
+                    stars.forEach(function (s) {
+                        var sv = parseInt(s.getAttribute("data-value"), 10);
+                        s.className = sv <= val ? "bi bi-star-fill" : "bi bi-star";
+                    });
+                });
+            });
+        });
+
+        // Interactive Notifications "Mark all read"
+        document.querySelectorAll("[data-mark-all-read='true']").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                document.querySelectorAll(".notif-unread").forEach(function (item) {
+                    item.classList.remove("bg-primary-subtle", "notif-unread");
+                });
+                var badge = document.getElementById("notifBadge");
+                if (badge) badge.classList.add("d-none");
+            });
+        });
 
         // Demo form redirect
         document.querySelectorAll("form[data-preview-redirect]").forEach(function (form) {
